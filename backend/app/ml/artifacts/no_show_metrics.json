@@ -1,0 +1,71 @@
+{
+  "model_version": "logreg_chrono_v1",
+  "trained_at": "2026-12-21T18:27:36.733438+00:00",
+  "split_strategy": "Chronological split: Months 1\u20134 (train) vs Months 5\u20136 (test) with zero data leakage",
+  "train_period": {
+    "start": "2026-06-24",
+    "end": "2026-10-21",
+    "rows": 2192,
+    "no_show_rate_pct": 25.7
+  },
+  "test_period": {
+    "start": "2026-10-22",
+    "end": "2026-12-20",
+    "rows": 1075,
+    "no_show_rate_pct": 28.9
+  },
+  "thresholds": {
+    "high_risk": 0.46,
+    "medium_risk": 0.32
+  },
+  "ml_model_metrics": {
+    "precision": 0.3874,
+    "recall": 0.7685,
+    "f1": 0.5151,
+    "roc_auc": 0.7048,
+    "true_positives": 239,
+    "false_positives": 378,
+    "true_negatives": 386,
+    "false_negatives": 72,
+    "predicted_high_count": 617,
+    "actual_no_shows": 311
+  },
+  "baseline_rule": {
+    "description": "High risk when lead_time_days > 5",
+    "metrics": {
+      "precision": 0.4236,
+      "recall": 0.3119,
+      "f1": 0.3593,
+      "roc_auc": null,
+      "true_positives": 97,
+      "false_positives": 132,
+      "true_negatives": 632,
+      "false_negatives": 214,
+      "predicted_high_count": 229,
+      "actual_no_shows": 311
+    }
+  },
+  "acceptance_checks": {
+    "high_risk_recall_target_60pct": true,
+    "high_risk_precision_target_40pct": false,
+    "beats_baseline_f1": true
+  },
+  "features_used": [
+    "lead_time_days",
+    "start_hour",
+    "day_of_week",
+    "is_weekend",
+    "opt_in_reminders",
+    "prior_no_shows",
+    "prior_bookings",
+    "class_name",
+    "age_group",
+    "booking_source"
+  ],
+  "limitations": [
+    "Trained on synthetic 6-month gym trial history; real-world performance may drift as booking habits evolve.",
+    "Only features known at booking time are used (weather, traffic, and sudden personal emergencies are unobserved).",
+    "Visitors with no prior booking history have prior_no_shows=0, so cold-start risk relies on lead time, slot timing, and reminder opt-in.",
+    "Re-train monthly as new attended/no-show outcomes accumulate to avoid calibration drift."
+  ]
+}
