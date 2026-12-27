@@ -1,48 +1,42 @@
-# Environment Variables (never commit real secrets)
-.env
-.env.*
-!.env.example
-backend/.env
-backend/.env.*
-!backend/.env.example
-frontend/.env
-frontend/.env.*
-!frontend/.env.example
-
-# Python
-__pycache__/
-*.py[cod]
-*.pyo
-*.pyd
-.venv/
-venv/
-.pytest_cache/
-
-# Local SQLite databases
-*.db
-*.db-shm
-*.db-wal
-*.sqlite3
-
-# Node / Next.js / Build outputs
+# Dependencies
 node_modules/
 frontend/.next/
 frontend/out/
-frontend/tsconfig.tsbuildinfo
-dist/
-build/
-npm-debug.log*
-pnpm-debug.log*
+frontend/node_modules/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+backend/.venv/
+backend/venv/
+.venv/
+venv/
 
-# Generated local ML model binaries
-backend/app/ml/artifacts/*.joblib
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env.local
 
-# OS / IDE
+# Databases
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+backend/*.db
+backend/*.db-*
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS & Editor
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
-
-# Test artifacts
-playwright-report/
-test-results/
